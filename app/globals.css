@@ -1,0 +1,299 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Spectral:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Solarpunk core */
+  --bg-base: #f5efde;
+  --bg-warm: #fbf6e8;
+  --bg-sun: #f6dba0;
+  --bg-sage: #cbe1be;
+  --bg-sky: #b9d4df;
+
+  --text-primary: #2d1e12;
+  --text-secondary: #6e5a44;
+  --text-muted: #8a7558;
+  --hairline: #d9c9a3;
+
+  /* Persona accents */
+  --accent-anshuman: #3f6b46;   /* forest moss */
+  --accent-abhimanyu: #d99a3e;  /* marigold */
+  --accent-kshitij: #c2613a;    /* terracotta */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: "Spectral", ui-serif, Georgia, serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "kern";
+}
+
+/* Atmospheric solarpunk background:
+   layered organic gradient blooms over a paper-grain texture */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.atmosphere::before {
+  /* paper grain */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(45, 30, 18, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(45, 30, 18, 0.03) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1.5px 1.5px;
+  opacity: 0.6;
+}
+
+.bloom {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+}
+
+.bloom-sun {
+  width: 480px;
+  height: 480px;
+  top: -160px;
+  right: -140px;
+  background: radial-gradient(circle, #f6dba0 0%, #f6dba000 70%);
+  animation: drift 18s ease-in-out infinite;
+}
+
+.bloom-sage {
+  width: 520px;
+  height: 520px;
+  bottom: -180px;
+  left: -160px;
+  background: radial-gradient(circle, #9ec890 0%, #9ec89000 70%);
+  animation: drift-slow 26s ease-in-out infinite;
+}
+
+.bloom-sky {
+  width: 380px;
+  height: 380px;
+  top: 40%;
+  left: 55%;
+  background: radial-gradient(circle, #b9d4df 0%, #b9d4df00 70%);
+  animation: drift 22s ease-in-out infinite reverse;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(20px, -15px) rotate(3deg); }
+}
+
+@keyframes drift-slow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-25px, 20px) scale(1.05); }
+}
+
+/* Display headings */
+.font-display {
+  font-family: "Fraunces", ui-serif, Georgia, serif;
+  font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
+  letter-spacing: -0.02em;
+}
+
+.font-display-italic {
+  font-family: "Fraunces", ui-serif, Georgia, serif;
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+}
+
+.font-mono {
+  font-family: "Space Mono", ui-monospace, Menlo, monospace;
+  letter-spacing: -0.01em;
+}
+
+/* Chat scroll */
+.chat-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(45, 30, 18, 0.2);
+  border-radius: 8px;
+}
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 30, 18, 0.4);
+}
+
+/* Typing dots */
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 2px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+.dot:nth-child(2) { animation-delay: 0.15s; }
+.dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Preserve newlines in model output */
+.prose-message {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  line-height: 1.65;
+  font-size: 1rem;
+}
+
+/* Organic decorative leaf — used as a subtle motif on panels */
+.leaf-motif {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.18;
+  animation: sway 8s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* Solar bubble — the user's message pill */
+.user-bubble {
+  background: linear-gradient(135deg, #fbf6e8 0%, #f6dba0 100%);
+  border: 1px solid #ecbe6b;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 6px 20px -8px rgba(168, 115, 40, 0.35);
+}
+
+/* Assistant card — paper-like with persona accent edge */
+.persona-card {
+  position: relative;
+  background: rgba(251, 246, 232, 0.92);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset, 0 8px 24px -12px rgba(74, 58, 42, 0.18);
+}
+
+.persona-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--persona-accent, var(--accent-anshuman));
+}
+
+/* Chip button (suggestions, switcher) */
+.chip {
+  font-family: "Space Mono", ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: rgba(251, 246, 232, 0.7);
+  color: var(--text-secondary);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+  background: rgba(251, 246, 232, 1);
+  border-color: var(--persona-accent, var(--accent-anshuman));
+  color: var(--persona-accent, var(--accent-anshuman));
+}
+
+.chip-active {
+  background: var(--persona-accent, var(--accent-anshuman));
+  color: #fbf6e8;
+  border-color: var(--persona-accent, var(--accent-anshuman));
+}
+.chip-active:hover {
+  color: #fbf6e8;
+  background: var(--persona-accent, var(--accent-anshuman));
+}
+
+/* Send button */
+.send-btn {
+  background: var(--persona-accent, var(--accent-anshuman));
+  color: #fbf6e8;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms;
+}
+.send-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+.send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Input field */
+.composer-input {
+  background: rgba(251, 246, 232, 0.9);
+  border: 1px solid var(--hairline);
+  font-family: "Spectral", serif;
+  font-size: 1rem;
+  color: var(--text-primary);
+  resize: none;
+  transition: border-color 200ms, box-shadow 200ms;
+}
+.composer-input:focus {
+  outline: none;
+  border-color: var(--persona-accent, var(--accent-anshuman));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--persona-accent, var(--accent-anshuman)) 18%, transparent);
+}
+.composer-input::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Staggered entrance utility */
+.stagger > * {
+  opacity: 0;
+  animation: fadeup 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.15s; }
+.stagger > *:nth-child(3) { animation-delay: 0.25s; }
+.stagger > *:nth-child(4) { animation-delay: 0.35s; }
+.stagger > *:nth-child(5) { animation-delay: 0.45s; }
+
+@keyframes fadeup {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
