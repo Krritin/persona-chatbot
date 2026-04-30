@@ -4,7 +4,7 @@
 
 A persona-based AI chatbot that lets you have real conversations with three Scaler / InterviewBit personalities — **Anshuman Singh**, **Abhimanyu Saxena**, and **Kshitij Mishra**. Each persona is driven by a distinct, hand-crafted system prompt with persona description, few-shot examples, chain-of-thought instruction, output format, and constraints.
 
-**Live demo:** _<add your Vercel URL after deploying>_
+**Live demo:** [https://persona-chatbot-krritin.vercel.app](https://persona-chatbot-krritin.vercel.app)
 
 ---
 
